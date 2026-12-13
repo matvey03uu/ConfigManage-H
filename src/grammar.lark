@@ -1,0 +1,29 @@
+start: statement*
+
+?statement: constant_declaration
+          | dictionary
+
+constant_declaration: "var" NAME ":=" value
+
+?value: NUMBER
+      | STRING
+      | dictionary
+      | constant_reference
+
+constant_reference: "!{" NAME "}"
+
+dictionary: "([" [pair ("," pair)*] "])"
+
+pair: NAME ":" value
+
+NAME: /[a-zA-Z][_a-zA-Z0-9]*/
+
+NUMBER: /[+-]?\d+/
+
+STRING: /'[^'\n]*'/
+
+COMMENT: /#[^\n]*/
+
+%import common.WS
+%ignore WS
+%ignore COMMENT
