@@ -8,18 +8,21 @@ from src.parser import create_parser
 
 class TestErrors(unittest.TestCase):
 
-    def setUp(self):
+    def set_up(self):
         self.parser = create_parser()
 
     def test_missing_colon(self):
+        self.set_up()
         with self.assertRaises(UnexpectedInput):
             self.parser.parse("([port 8080])")
 
     def test_missing_closing_bracket(self):
+        self.set_up()
         with self.assertRaises(UnexpectedInput):
             self.parser.parse("([port: 8080]")
 
     def test_unclosed_string(self):
+        self.set_up()
         with self.assertRaises(UnexpectedInput):
             self.parser.parse("([server: 'localhost])")
 

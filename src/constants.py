@@ -1,3 +1,7 @@
+CONSTANT_STATEMENT_LENGTH = 3
+REFERENCE_TUPLE_LENGTH = 2
+
+
 class ConstantProcessor:
     """Process constant declarations and references."""
 
@@ -11,7 +15,7 @@ class ConstantProcessor:
         for statement in statements:
             if (
                 isinstance(statement, tuple)
-                and len(statement) == 3
+                and len(statement) == CONSTANT_STATEMENT_LENGTH
                 and statement[0] == "constant"
             ):
                 self._declare(statement)
@@ -31,7 +35,10 @@ class ConstantProcessor:
 
     def _resolve(self, value):
         """Resolve constant references recursively."""
-        if isinstance(value, tuple) and len(value) == 2:
+        if (
+            isinstance(value, tuple)
+            and len(value) == REFERENCE_TUPLE_LENGTH
+        ):
             if value[0] == "reference":
                 name = value[1]
 

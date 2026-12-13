@@ -1,3 +1,4 @@
+
 import unittest
 
 from src.parser import create_parser
@@ -6,11 +7,12 @@ from src.transformer import ConfigTransformer
 
 class TestTransformer(unittest.TestCase):
 
-    def setUp(self):
+    def set_up(self):
         self.parser = create_parser()
         self.transformer = ConfigTransformer()
 
     def transform(self, source):
+        self.set_up()
         tree = self.parser.parse(source)
         return self.transformer.transform(tree)
 

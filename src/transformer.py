@@ -4,14 +4,18 @@ from lark import Transformer
 class ConfigTransformer(Transformer):
     """Convert the parsed configuration tree into Python objects."""
 
+    def __default_token__(self, token):
+        """Convert number and string tokens into Python values."""
+        if token.type == "NUMBER":
+            return int(token)
+
+        if token.type == "STRING":
+            return str(token)[1:-1]
+
+        return token
+
     def start(self, children):
         return list(children)
-
-    def NUMBER(self, token):
-        return int(token)
-
-    def STRING(self, token):
-        return str(token)[1:-1]
 
     def pair(self, children):
         return str(children[0]), children[1]
